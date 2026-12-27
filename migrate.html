@@ -1,0 +1,22 @@
+<section id=moves class=f><b>Storage and migration</b>
+<div id=result></div><div id=stores></div><details><summary>Master paths</summary>Local · ~/a/adata/primary/git<br>a-git · ~/a/adata/git<br>Docs · adocs, mem<br>Prompts · common/prompts, prompts<br>Notes · notes<br>SSH · ssh (excludes index and ~/.ssh)</details></section>
+<script>
+function mt(k,s,t){
+ if(moves.t||ws?.readyState!=1)return
+ if(k=='G'||k=='L'){
+  if(!confirm(k=='G'?'Copy all notes to encrypted Google Drive storage, verify them, then switch the master?':'Verify the Drive copy and make Ubuntu the Notes master?'))return
+ }else if(k&&k!='R'&&!confirm(s+'\n\n'+(k==k.toLowerCase()?'Use a-git if identical? Edits may go to GitHub.':(t?'Keep saving in the same local folder and remove the test label?':'Save edits in local Git?')+'\nVerify the Drive backup and copy missing a-git files.')))return
+ moves.t=performance.now();result.innerText=k?'Verifying…':'Comparing…';ws.send('m'+k)}
+function mres(s){
+ let [a,b]=s.split('\n')
+ if(b)stores.innerHTML='<table><tr><th>Data<th>Master<th>a-git backup'+b
+ result.innerText=(a||'Checked')+' · '+(performance.now()-moves.t).toFixed(1)+' ms';moves.t=0;if(a[0]=='V')ws.send('status')}
+</script>
+<style>
+#moves{flex:none;padding:10px;overflow-wrap:anywhere;font-size:14px;background:#10161b}
+#result{color:#8fd;padding:4px 0}
+#moves table{color:#fff;font:inherit;white-space:nowrap;width:100%;text-align:left;border-collapse:collapse}
+#moves td,#moves th{padding:6px 2px;border-top:1px solid #394349}
+#moves td[colspan]{padding-top:0;border:0;color:#afc2d5;font-size:13px;white-space:normal;line-height:32px}
+#moves aside{float:right}#moves button{border:1px solid #689;background:#192835;color:#fff;padding:6px;margin-left:4px}
+</style>
