@@ -1,3 +1,6 @@
+<details class=f id=reach style="flex:none;padding:9px"><summary>Sync availability</summary><iframe title=Checks id=checks style="width:100%;border:0"></iframe></details><script>addEventListener('DOMContentLoaded',()=>{moves.before(setup);chain.onclick=()=>{locs.hidden=false;reach.open=true;reach.scrollIntoView()};location.hash=='#model'&&reach.ontoggle()})
+var checkCmd=k=>fetch('/api/omni',{method:'POST',body:'q=reach '+k}).then(r=>r.text())
+reach.ontoggle=async()=>{if(!checks.srcdoc){let t=performance.now();checks.onload=()=>_pm(t,'Checks');checks.srcdoc=isSecureContext&&(await checkCmd('ui')).split('<!--sync-->')[1]||'Use localhost with aext.'}}</script>
 <section id=moves class=f><b>Storage and migration</b>
 <div id=result></div><div id=stores></div><details><summary>Master paths</summary>Local · ~/a/adata/primary/git<br>a-git · ~/a/adata/git<br>Docs · adocs, mem<br>Prompts · common/prompts, prompts<br>Notes · notes<br>SSH · ssh (excludes index and ~/.ssh)</details></section>
 <script>
